@@ -1,8 +1,83 @@
+<p align="center"><img src="docs/banner.png" alt="Walmart M5 · Demand Forecasting" width="100%"></p>
+
 # Walmart M5 · Demand Forecasting
+
+**A forecast that corrects itself.**  
+Forecast daily sales and a reliable range for every item in every store, 28 days ahead, so demand planners can set shelf targets they can trust.
+
+![Python](https://img.shields.io/badge/Python-notebooks-3776AB?style=flat-square) ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?style=flat-square) ![LightGBM](https://img.shields.io/badge/LightGBM-forecast-2E7D32?style=flat-square) ![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-source-47A248?style=flat-square) ![Databricks](https://img.shields.io/badge/Databricks-Unity%20Catalog-FF3621?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-scorecard-217346?style=flat-square) ![Power BI](https://img.shields.io/badge/Power%20BI-issue%20tree-F2C811?style=flat-square) ![Tableau](https://img.shields.io/badge/Tableau-closed%20loop-E97627?style=flat-square)
 
 **SCOR P1 Plan Supply Chain** · *How can Walmart forecast daily sales and a reliable range for every item in every store over the next 28 days, and beat the best M5 benchmarks so planners can set safety stock from that range?*
 
 Project ① of three connected supply chain projects: ① Walmart M5 (forecast and range) → ② PwC Bibitor (stock rule) → ③ AdventureWorks (dated make and buy plan).
+
+> Built on the public Kaggle M5 competition data (10 Walmart stores in California, Texas and Wisconsin). The raw files follow the competition rules, so they stay out of this repository; the notebooks rebuild everything from them.
+
+## The result
+
+| Test month, same stock as today's rule | Spreadsheet rule | With the forecast |
+|---|---|---|
+| Forecast error (WRMSSE, lower is better) | 0.7470 | **0.5414** (−27.5%) |
+| Demand filled at the 97.5% shelf setting | 93.3% | **97.6%** |
+| Item-store days in stock | 96.5% | **98.9%** |
+| Sales kept a year at the same stock | — | **+$819,861** |
+
+Scored on the M5 test month and replayed day by day on real sales. A replay, not a live store trial.
+
+## See it
+
+| Scorecard · Excel | Issue tree · Power BI |
+|---|---|
+| ![Scorecard](docs/screenshots/scorecard.png) | ![Issue tree](docs/screenshots/issue_tree.png) |
+| **What happened?** The North Star and a balanced scorecard, every figure a formula. | **Why did it happen?** The change split into its drivers, down to the root cause. |
+
+**Closed loop · Tableau.** Prediction against outcome, action against outcome, and drift, rescored every cycle.
+
+![Closed loop](docs/screenshots/closed_loop.png)
+
+Architecture and schema: [`reports/01_architecture.png`](reports/01_architecture.png) · [`reports/02_schema.png`](reports/02_schema.png). All dashboards as PDFs in [`dashboards/`](dashboards/).
+
+## Contents
+
+[The problem](#the-problem) · [How it works](#how-it-works) · [What's in it](#whats-in-it) · [What is checked, and what isn't](#what-is-checked-and-what-isnt) · [Seven stages in detail](#seven-stages-seven-files) · [How to run](#how-to-run) · [Built with](#built-with)
+
+## The problem
+
+Ten Walmart stores sell 30,490 item-store shelves. Units sold rose 10.8% in a year, but shelf targets still come from a spreadsheet rule, and the growth is narrow: one store (CA_2) and the three Wisconsin stores carry 79% of it. Planners need a forecast and a range for every shelf, every day, 28 days ahead.
+
+## How it works
+
+1. **Land.** The 5 Kaggle files live as documents in MongoDB Atlas on Google Cloud.
+2. **Build.** The notebooks pull them into DuckDB and build a data lake: Stage → Core → Mart (a star schema), copied to Google Cloud Storage and Databricks Unity Catalog and counted back.
+3. **Explain.** A balanced scorecard (Excel) and an issue tree (Power BI) split the +1.42M unit gain into range, frequency and size, by store.
+4. **Predict.** One LightGBM model forecasts all 30,490 series with a 95% range, scored like the M5 competition on 42,840 series in 12 levels.
+5. **Decide.** Each shelf is set at the 97.5% point of the range: the knee where one more point of fill starts to cost 5.7 times as much stock.
+6. **Close the loop.** A Tableau dashboard rescores prediction against outcome every 28 days and flags drift.
+
+## What's in it
+
+| | |
+|---|---|
+| Data lake | MongoDB Atlas → DuckDB → Google Cloud Storage + Databricks · star schema: 1 fact of 46.8M item-store days, 3 dimensions, 9 of 9 reconciliation checks |
+| Notebooks | `03_foundation` · `04_descriptive` · `05_diagnostic` · `08_predictive` · `09_prescriptive` |
+| Dashboards | `06_scorecard.xlsx` (Excel) · `07_issue_tree.pbip` (Power BI) · `10_closed_loop.twb` (Tableau), each also as a PDF |
+| Reports | Architecture and schema diagrams, a 24 × 36 in poster, a business deck and a 14-slide technical deck |
+
+## What is checked, and what isn't
+
+**Checked:**
+
+- 9 of 9 reconciliation lines pass from source files to the star schema.
+- Forecast scored on the M5 test month: WRMSSE 0.5414 against 0.7470 for exponential smoothing; actual sales inside the 95% range on 95.0% of days.
+- The 97.5% setting holds out of sample: picked on the first two weeks, it fills 97.5% of demand on the last two.
+- Dashboards opened and refreshed in Excel, Power BI Desktop and Tableau Public.
+
+**Not checked, or limits of the solution:**
+
+- M5 has no stock-on-hand data, so out-of-stock days come from a replay, not a count.
+- On a single shelf, exponential smoothing's range is about as good as the model's.
+- Filling 97.6% of demand takes more stock than the spreadsheet rule holds.
+- No live store trial yet: next is running the loop every 28 days on live sales and trialling the targets in a few stores against the rest.
 
 ## Seven stages, seven files
 
@@ -102,3 +177,7 @@ Project ① of three connected supply chain projects: ① Walmart M5 (forecast a
 6. Open `notebooks/08_predictive.ipynb` and run all cells after Notebook 05 (about 10 minutes). It fetches Core and Mart from the bucket when the local lake lacks them, adds the schema `forecast`, puts it back into Databricks and writes `data/exports/08_predictive/`.
 7. Open `notebooks/09_prescriptive.ipynb` and run all cells after Notebook 08 (under a minute). It puts `forecast.planner` back into Databricks and writes `data/exports/09_prescriptive/`.
 8. Open `dashboards/10_closed_loop.twb` in Tableau Public or Tableau Desktop. It reads the four extracts Notebook 09 writes to `data/exports/10_closed_loop/` by their full path on this Mac; if the folder moves, point Tableau to the new place when it asks.
+
+## Built with
+
+Python · DuckDB (SQL) · LightGBM · MongoDB Atlas · Google Cloud Storage · Databricks Unity Catalog · Excel · Power BI · Tableau Public
