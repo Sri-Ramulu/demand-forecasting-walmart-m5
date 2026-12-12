@@ -1,0 +1,7 @@
+rule_setting,method,unsold_stock_usd,extra_fill_pts
+83.5%,Model range,201452.3188,1.7757
+97.5%,Model range,321794.0032,1.8202
+99.5%,Model range,399839.2549,2.0368
+83.5%,Exp. smoothing range,201452.3188,2.3343
+97.5%,Exp. smoothing range,321794.0032,2.5829
+99.5%,Exp. smoothing range,399839.2549,2.6013

@@ -1,0 +1,22 @@
+{
+  "name": "Walmart M5 issue tree",
+  "dataColors": [
+    "#0071DC",
+    "#FFC220",
+    "#8FA3BF",
+    "#041E42",
+    "#FFDE85",
+    "#5A6B85",
+    "#9A6700",
+    "#C9D6E8"
+  ],
+  "tableAccent": "#0071DC",
+  "foreground": "#041E42",
+  "background": "#FFFFFF",
+  "good": "#0071DC",
+  "neutral": "#8FA3BF",
+  "bad": "#9A6700",
+  "maximum": "#FFC220",
+  "center": "#FFDE85",
+  "minimum": "#FFF1C9"
+}

@@ -1,0 +1,6 @@
+raw_view,file,publisher,url,license,access,format
+calendar,calendar.csv,"Walmart, published on Kaggle",https://www.kaggle.com/competitions/m5-forecasting-accuracy/data,Kaggle competition rules: kept private,Extract from MongoDB,CSV
+prices,sell_prices.csv,"Walmart, published on Kaggle",https://www.kaggle.com/competitions/m5-forecasting-accuracy/data,Kaggle competition rules: kept private,Extract from MongoDB,CSV
+sales,sales_train_evaluation.csv,"Walmart, published on Kaggle",https://www.kaggle.com/competitions/m5-forecasting-accuracy/data,Kaggle competition rules: kept private,Extract from MongoDB,CSV
+sales_validation,sales_train_validation.csv,"Walmart, published on Kaggle",https://www.kaggle.com/competitions/m5-forecasting-accuracy/data,Kaggle competition rules: kept private,Extract from MongoDB,CSV
+sample_submission,sample_submission.csv,"Walmart, published on Kaggle",https://www.kaggle.com/competitions/m5-forecasting-accuracy/data,Kaggle competition rules: kept private,Extract from MongoDB,CSV

@@ -1,0 +1,18 @@
+object,kind,description,registered_on
+core.calendar,view,"M5 calendar, typed: one row per day (1,969), events filled with 'None', SNAP and closure flags.",2026-12-10
+core.prices,view,"Weekly selling price per item and store (6,841,121 rows), with price_suspect and price_jump flags.",2026-12-10
+core.sales,view,"Daily units per item and store from each series' first sale (46,796,220 rows), with shelf_status: on shelf, likely stock-out or likely delisted.",2026-12-10
+mart.dim_date,view,"Date dimension: 1,969 days with weekday, events, SNAP days and Christmas closures.",2026-12-10
+mart.dim_item,view,"Item dimension: 3,049 items in 7 departments and 3 categories.",2026-12-10
+mart.dim_store,view,Store dimension: 10 stores in 3 states.,2026-12-10
+mart.fact_sales,view,"Fact: one row per item, store and day after launch: units, price, revenue, SNAP, shelf status, estimated lost units and quality flags. Input to Notebook 04.",2026-12-10
+mart.kpi_issue_tree_bridge,view,"KPI table: the change in units split into range, frequency and size, for Dashboard 2 (03_issue_tree/bridge.csv).",2026-12-10
+mart.kpi_issue_tree_sales,view,"KPI table: both 52-week windows by state, store, category and department, for Dashboard 2 (03_issue_tree/sales.csv).",2026-12-10
+mart.kpi_issue_tree_weekly_by_store,view,"KPI table: weekly units and launches per store in both windows, for Dashboard 2 (03_issue_tree/weekly_by_store.csv).",2026-12-10
+mart.kpi_scorecard,view,"KPI table: the North Star and the scorecard KPIs, the last 52 weeks against the 52 before.",2026-12-10
+mart.kpi_scorecard_weekly,view,KPI table: one row per week with the measures Dashboard 1 reads (02_scorecard/weekly.csv).,2026-12-10
+stage.calendar,view,"M5 calendar: one row per day, d_1 to d_1969, with events and SNAP days.",2026-12-10
+stage.prices,view,M5 weekly selling prices per item and store.,2026-12-10
+stage.sales,view,"M5 daily unit sales per item and store, one column per day, d_1 to d_1941.",2026-12-10
+stage.sales_validation,view,"M5 sales file, first 1,913 days only. Not loaded.",2026-12-10
+stage.sample_submission,view,Kaggle answer template. Not loaded.,2026-12-10

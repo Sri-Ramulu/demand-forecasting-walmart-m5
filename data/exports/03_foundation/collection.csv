@@ -1,0 +1,6 @@
+raw_view,file,version,downloaded_on,rows,size_mb,md5,recorded_on,measure
+calendar,calendar.csv,M5 Forecasting Accuracy · final release (sales to d_1941),2026-12-03,1969,0.1,3ffeab2991b0c8e861d008b39ea4c95c,2026-12-10,
+prices,sell_prices.csv,M5 Forecasting Accuracy · final release (sales to d_1941),2026-12-03,6841121,194.0,08c591caa99e55daf3e0ccac913f7c85,2026-12-10,
+sales,sales_train_evaluation.csv,M5 Forecasting Accuracy · final release (sales to d_1941),2026-12-03,30490,116.1,b806dfc9f30a745102b708c09951f6aa,2026-12-10,66927173.0
+sales_validation,sales_train_validation.csv,M5 Forecasting Accuracy · final release (sales to d_1941),2026-12-03,30490,114.4,26a366a25beb57b0a8f4c7b148758f94,2026-12-10,
+sample_submission,sample_submission.csv,M5 Forecasting Accuracy · final release (sales to d_1941),2026-12-03,60980,5.0,c281a69d7c011274899d92020a66e25b,2026-12-10,

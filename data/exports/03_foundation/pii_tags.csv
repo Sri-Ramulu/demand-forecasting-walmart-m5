@@ -1,0 +1,5 @@
+tag,columns,column_names,names_a_person
+Calendar attribute,15,"d, date, event_name_1, event_name_2, event_type_1, event_type_2, month, snap_CA, snap_TX, snap_WI, wday, weekday, wm_yr_wk, year",No
+Item code,10,"cat_id, dept_id, id, item_id",No
+Measure: units or price,3883,"F1 … F28, d_1 … d_1913, d_1 … d_1941, sell_price",No
+Store or state code,5,"state_id, store_id",No

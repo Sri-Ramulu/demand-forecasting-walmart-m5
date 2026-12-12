@@ -1,0 +1,13 @@
+level,level_name,Model,ES_bu
+1,Total,0.2766,0.6650
+2,State,0.3340,0.6760
+3,Store,0.4644,0.7134
+4,Category,0.3518,0.6823
+5,Department,0.4478,0.7429
+6,State · Category,0.4160,0.7009
+7,State · Department,0.5013,0.7487
+8,Store · Category,0.5422,0.7338
+9,Store · Department,0.6213,0.7801
+10,Item,0.8489,0.8300
+11,Item · State,0.8471,0.8425
+12,Item · Store,0.8459,0.8487

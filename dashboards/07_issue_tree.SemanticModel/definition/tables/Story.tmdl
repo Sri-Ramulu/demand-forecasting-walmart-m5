@@ -1,0 +1,50 @@
+/// The four lines Stage 3 hands to the next stage; the wording is in the measure, so every number in it is live
+table Story
+	lineageTag: f116428e-32c0-5946-b508-dec5341d9f27
+
+	/// One sentence per row of the Story table, written from the measures
+	measure 'What the data says' =
+			VAR n = SELECTEDVALUE ( Story[n] )
+			RETURN
+			    SWITCH (
+			        n,
+			        1, "CA_2 changed level as the window opened: " & FORMAT ( [CA_2 · series launched in the first 4 weeks], "#,0" ) & " items went on sale there in four weeks and its weekly units rose from " & FORMAT ( [CA_2 · units per week before], "#,0" ) & " to " & FORMAT ( [CA_2 · units per week after], "#,0" ) & ". Its units are up " & FORMAT ( [CA_2 · growth in units], "0.0%" ) & " on the year.",
+			        2, "Growth is narrow, not chain-wide. CA_2 gives " & FORMAT ( DIVIDE ( [CA_2 · change in units], [Change in units, explained] ), "0.0%" ) & " of the gain and the three WI stores " & FORMAT ( DIVIDE ( [WI stores · change in units], [Change in units, explained] ), "0.0%" ) & "; the other six stores grew " & FORMAT ( [Other six stores · growth in units], "0.0%" ) & " against " & FORMAT ( [Growth in units], "0.0%" ) & " for the chain. Items selling on more days bring " & FORMAT ( DIVIDE ( [Frequency effect], [Change in units, explained] ), "0.0%" ) & " of the gain, more days on shelf " & FORMAT ( DIVIDE ( [Range effect], [Change in units, explained] ), "0.0%" ) & ".",
+			        3, "One growth rate would mislead a forecast. The step in CA_2 is already in the base, so it will not repeat, and sales stay occasional: an item sells on " & FORMAT ( [Share of days with a sale, current], "0.0%" ) & " of its days on shelf, up from " & FORMAT ( [Share of days with a sale, previous], "0.0%" ) & ".",
+			        4, "How many units will each item sell in each store over the next 28 days, and how much stock is at risk if the forecast is off?"
+			    )
+		lineageTag: a5b90786-221a-518a-b919-915569ee7431
+
+	column n
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bdc60a04-284f-579a-90d7-2ca3d89aa075
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column reads_as
+		dataType: string
+		lineageTag: aa4e7ec8-f4b4-5652-9f71-2ff2b2e779d9
+		summarizeBy: none
+		sourceColumn: reads_as
+		sortByColumn: n
+
+		annotation SummarizationSetBy = User
+
+	partition Story = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [n = Int64.Type, reads_as = text], {
+				        {1, "Root cause"},
+				        {2, "Insight"},
+				        {3, "Complication"},
+				        {4, "Question for Notebook 2"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

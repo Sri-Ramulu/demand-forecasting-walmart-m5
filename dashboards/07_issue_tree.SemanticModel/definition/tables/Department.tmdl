@@ -1,0 +1,37 @@
+/// One row per department, with its category
+table Department
+	lineageTag: c4f601ae-c248-59d4-891a-044d3da9adeb
+
+	column department
+		dataType: string
+		lineageTag: fe37f6c2-c340-512b-9eb8-62d40a6be29c
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: 4caab52e-935e-55ef-8bfe-2f31a448f55d
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	partition Department = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [department = text, category = text], {
+				        {"FOODS_1", "FOODS"},
+				        {"FOODS_2", "FOODS"},
+				        {"FOODS_3", "FOODS"},
+				        {"HOBBIES_1", "HOBBIES"},
+				        {"HOBBIES_2", "HOBBIES"},
+				        {"HOUSEHOLD_1", "HOUSEHOLD"},
+				        {"HOUSEHOLD_2", "HOUSEHOLD"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

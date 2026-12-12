@@ -1,0 +1,101 @@
+/// Figures of Dashboard 1 (the Excel scorecard) that this report must reproduce
+table Checks
+	lineageTag: 91aa03f1-83b2-5fd7-ba40-49d14ca1b1a7
+
+	/// The figure this report computes for the check on the row
+	measure 'This report, value' =
+			VAR n = SELECTEDVALUE ( Checks[n] )
+			RETURN
+			    SWITCH (
+			        n,
+			        1, [Units sold, current],
+			        2, [Units sold, previous],
+			        3, [Change in units, explained],
+			        4, [Units sold, current, from the weekly table]
+			    )
+		lineageTag: 85822796-cd8e-5f30-8390-5fdfc5fbdec8
+
+	/// The same figure, written in the format of the row
+	measure 'This report' = IF ( HASONEVALUE ( Checks[n] ), FORMAT ( [This report, value], SELECTEDVALUE ( Checks[number_format] ) ) )
+		lineageTag: 1861e409-e651-5831-a7ac-315763bfe8a7
+
+	/// Whether this report and Dashboard 1 agree on the row
+	measure Result =
+			IF (
+			    HASONEVALUE ( Checks[n] ),
+			    IF (
+			        ABS ( [This report, value] - SELECTEDVALUE ( Checks[dashboard_1] ) ) <= SELECTEDVALUE ( Checks[tolerance] ),
+			        "✅ equal",
+			        "❌ differs"
+			    )
+			)
+		lineageTag: 6047df02-3d66-551f-bd87-d14c1be8ca30
+
+	column n
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f159fb51-7177-5d1f-a037-ca2fc8350b1e
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column check
+		dataType: string
+		lineageTag: f0b781f2-af84-5036-be2c-47838e8589ec
+		summarizeBy: none
+		sourceColumn: check
+		sortByColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column dashboard_1
+		dataType: double
+		isHidden
+		lineageTag: f464cd76-c16e-5580-b752-c11134019f0e
+		summarizeBy: none
+		sourceColumn: dashboard_1
+
+		annotation SummarizationSetBy = User
+
+	column dashboard_1_shown
+		dataType: string
+		lineageTag: 0acf908c-3006-5d69-84ff-9a55d441330e
+		summarizeBy: none
+		sourceColumn: dashboard_1_shown
+
+		annotation SummarizationSetBy = User
+
+	column tolerance
+		dataType: double
+		isHidden
+		lineageTag: df98d267-f219-5039-9379-581ef38f158e
+		summarizeBy: none
+		sourceColumn: tolerance
+
+		annotation SummarizationSetBy = User
+
+	column number_format
+		dataType: string
+		isHidden
+		lineageTag: 738c262f-477f-516f-99d7-499de907ce1f
+		summarizeBy: none
+		sourceColumn: number_format
+
+		annotation SummarizationSetBy = User
+
+	partition Checks = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [n = Int64.Type, check = text, dashboard_1 = number, dashboard_1_shown = text, tolerance = number, number_format = text], {
+				        {1, "Units sold, last 52 weeks", 14548395, "14,548,395", 0.5, "#,0"},
+				        {2, "Units sold, the 52 weeks before", 13129347, "13,129,347", 0.5, "#,0"},
+				        {3, "Change in units (this report: range + frequency + size effects)", 1419048, "1,419,048", 0.5, "#,0"},
+				        {4, "Units sold, last 52 weeks (this report: the weekly table)", 14548395, "14,548,395", 0.5, "#,0"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

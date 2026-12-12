@@ -1,0 +1,326 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "how_to_read",
+  "position": {
+    "x": 40,
+    "y": 96,
+    "z": 8000,
+    "height": 668,
+    "width": 364,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this report",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Issue tree.  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
+                      "color": "#041E42"
+                    }
+                  },
+                  {
+                    "value": "The answer is on the yellow card. The tree splits the change in units by driver, then by store group; the bridge shows the three drivers adding up to the change; the table lists the stores.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Root cause.  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
+                      "color": "#041E42"
+                    }
+                  },
+                  {
+                    "value": "One sentence per step, from the root cause to the question for the next notebook, and the two charts behind it.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Drill-down.  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
+                      "color": "#041E42"
+                    }
+                  },
+                  {
+                    "value": "The same tree, larger, down to the department, and a table of every store.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Colour.  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
+                      "color": "#041E42"
+                    }
+                  },
+                  {
+                    "value": "Blue is the largest driver and CA_2, yellow the WI stores, grey-blue the other six stores. In tables, blue figures added units and brown took units away.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Caveat.  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
+                      "color": "#041E42"
+                    }
+                  },
+                  {
+                    "value": "Units sold are recorded sales, not demand: an empty shelf sells nothing.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "First opening.  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
+                      "color": "#041E42"
+                    }
+                  },
+                  {
+                    "value": "Wait for the page to appear, then click Refresh now once. The data is inside the file, so no sign-in and no file path is needed. If the refresh stops with an error, run it again.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "6pt",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Source",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Walmart M5 data from the M5 Forecasting competition on Kaggle, loaded by Notebook 03_foundation.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The tables of this report are the files in data/exports/07_issue_tree, written by the same notebook; no row is finer than a store and a department.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The report uses Power BI's standard base theme (CY24SU10, MIT, © Microsoft).",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#041E42"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

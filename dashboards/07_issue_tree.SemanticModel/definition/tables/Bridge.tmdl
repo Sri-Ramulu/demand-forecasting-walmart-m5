@@ -1,0 +1,396 @@
+/// data/exports/07_issue_tree/bridge.csv: the change in units split by store, department and driver
+table Bridge
+	lineageTag: 5b2451eb-37ca-5b6e-b7a8-570070305c30
+
+	/// Range effect + frequency effect + size effect; equals the change in units
+	measure 'Change in units, explained' = SUM ( Bridge[units_change] )
+		formatString: +#,0;-#,0;0
+		lineageTag: 65d11a0d-ad0e-5433-a1e8-d6e25f19a558
+
+	/// Units gained because of item-store days on shelf
+	measure 'Range effect' = CALCULATE ( [Change in units, explained], Bridge[driver] = "Range" )
+		formatString: +#,0;-#,0;0
+		lineageTag: 31489e21-729c-514a-a35b-255a35da9b85
+
+	measure 'Range effect and share' = FORMAT ( [Range effect], "+#,0;-#,0;0" ) & " · " & FORMAT ( DIVIDE ( [Range effect], [Change in units, explained] ), "0.0%" )
+		displayFolder: Issue tree nodes
+		lineageTag: b3b2f95a-bb4d-51ef-be64-32446672daa0
+
+	/// Units gained because of share of days with a sale
+	measure 'Frequency effect' = CALCULATE ( [Change in units, explained], Bridge[driver] = "Frequency" )
+		formatString: +#,0;-#,0;0
+		lineageTag: 9f3d80bf-5413-5e9f-b0e9-7724351bae62
+
+	measure 'Frequency effect and share' = FORMAT ( [Frequency effect], "+#,0;-#,0;0" ) & " · " & FORMAT ( DIVIDE ( [Frequency effect], [Change in units, explained] ), "0.0%" )
+		displayFolder: Issue tree nodes
+		lineageTag: be5e8abd-47c3-5269-877e-c853196b7ebe
+
+	/// Units gained because of units per selling day
+	measure 'Size effect' = CALCULATE ( [Change in units, explained], Bridge[driver] = "Size" )
+		formatString: +#,0;-#,0;0
+		lineageTag: d1a42447-61c5-5538-9768-edc17f20031f
+
+	measure 'Size effect and share' = FORMAT ( [Size effect], "+#,0;-#,0;0" ) & " · " & FORMAT ( DIVIDE ( [Size effect], [Change in units, explained] ), "0.0%" )
+		displayFolder: Issue tree nodes
+		lineageTag: 21c299c6-e7c9-533e-8063-8f80c06ffb1c
+
+	measure 'CA_2 · change in units' = CALCULATE ( [Change in units, explained], Store[store_group] = "CA_2" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: 532e7271-42ee-5832-8f11-67a6b0b673c1
+
+	measure 'CA_2 · change and share' = FORMAT ( [CA_2 · change in units], "+#,0;-#,0;0" ) & " · " & FORMAT ( DIVIDE ( [CA_2 · change in units], [Change in units, explained] ), "0.0%" )
+		displayFolder: Issue tree nodes
+		lineageTag: 5f7519e1-33b5-5562-ae40-9e46bc5814ee
+
+	measure 'CA_2 · range effect' = CALCULATE ( [Range effect], Store[store_group] = "CA_2" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: 8b80a00f-0d66-57f3-b4c3-c6fd7e56be99
+
+	measure 'CA_2 · frequency effect' = CALCULATE ( [Frequency effect], Store[store_group] = "CA_2" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: cbed0215-3cf5-5b53-8807-440e5d5b9438
+
+	measure 'CA_2 · size effect' = CALCULATE ( [Size effect], Store[store_group] = "CA_2" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: f54414d4-2b43-5dbb-b51a-ecc564ac013e
+
+	measure 'WI stores · change in units' = CALCULATE ( [Change in units, explained], Store[store_group] = "WI stores" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: 48c08114-e0cb-5426-986f-35fa89bca986
+
+	measure 'WI stores · change and share' = FORMAT ( [WI stores · change in units], "+#,0;-#,0;0" ) & " · " & FORMAT ( DIVIDE ( [WI stores · change in units], [Change in units, explained] ), "0.0%" )
+		displayFolder: Issue tree nodes
+		lineageTag: 8f09b2ec-3153-53fb-b27e-97c832160b9d
+
+	measure 'WI stores · range effect' = CALCULATE ( [Range effect], Store[store_group] = "WI stores" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: a6b2359e-bdb0-57b1-b688-86ddc6b7ff34
+
+	measure 'WI stores · frequency effect' = CALCULATE ( [Frequency effect], Store[store_group] = "WI stores" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: f6d1919c-c7f0-5900-ad15-8f3d9511966f
+
+	measure 'WI stores · size effect' = CALCULATE ( [Size effect], Store[store_group] = "WI stores" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: 0ccacd11-f51a-5690-8a72-b7ca73138a09
+
+	measure 'Other six stores · change in units' = CALCULATE ( [Change in units, explained], Store[store_group] = "Other six stores" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: f1d7ec86-7382-59de-b3d2-b1505f46714c
+
+	measure 'Other six stores · change and share' = FORMAT ( [Other six stores · change in units], "+#,0;-#,0;0" ) & " · " & FORMAT ( DIVIDE ( [Other six stores · change in units], [Change in units, explained] ), "0.0%" )
+		displayFolder: Issue tree nodes
+		lineageTag: 4cc51c53-cff0-513f-8738-00c7ec44288f
+
+	measure 'Other six stores · range effect' = CALCULATE ( [Range effect], Store[store_group] = "Other six stores" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: 8af482af-0e18-5676-8430-8d2159b15c4c
+
+	measure 'Other six stores · frequency effect' = CALCULATE ( [Frequency effect], Store[store_group] = "Other six stores" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: 1e3ceea1-8a52-580f-8dd6-685cce03f07c
+
+	measure 'Other six stores · size effect' = CALCULATE ( [Size effect], Store[store_group] = "Other six stores" )
+		formatString: +#,0;-#,0;0
+		displayFolder: Issue tree nodes
+		lineageTag: fc988a40-edac-526a-ba68-6526989a1284
+
+	measure 'Range effect, M' = FORMAT ( [Range effect] / 1000000, "+0.00;-0.00;0.00" ) & "M"
+		displayFolder: Issue tree nodes
+		lineageTag: 38dd1ceb-6986-5434-a12a-b5d6357da145
+
+	measure 'Frequency effect, M' = FORMAT ( [Frequency effect] / 1000000, "+0.00;-0.00;0.00" ) & "M"
+		displayFolder: Issue tree nodes
+		lineageTag: 59e9f8d3-4fae-53aa-85cd-70e9584e1926
+
+	measure 'Size effect, M' = FORMAT ( [Size effect] / 1000000, "+0.00;-0.00;0.00" ) & "M"
+		displayFolder: Issue tree nodes
+		lineageTag: 5ebde8e4-996d-56dd-a9bc-e66817bd2a18
+
+	measure 'CA_2 · frequency effect, M' = FORMAT ( [CA_2 · frequency effect] / 1000000, "+0.00;-0.00;0.00" ) & "M"
+		displayFolder: Issue tree nodes
+		lineageTag: b6f9c2a6-3522-5cb4-9cd5-a2776350aab2
+
+	measure 'WI stores · frequency effect, M' = FORMAT ( [WI stores · frequency effect] / 1000000, "+0.00;-0.00;0.00" ) & "M"
+		displayFolder: Issue tree nodes
+		lineageTag: c6614168-1b59-5fa4-b433-bc79208fb97b
+
+	measure 'Other six stores · frequency effect, M' = FORMAT ( [Other six stores · frequency effect] / 1000000, "+0.00;-0.00;0.00" ) & "M"
+		displayFolder: Issue tree nodes
+		lineageTag: efb89b2d-e389-5a5a-b2bc-0c1d456deba2
+
+	column store
+		dataType: string
+		lineageTag: 0397b09b-5661-5012-b172-4004c27ed602
+		summarizeBy: none
+		sourceColumn: store
+
+		annotation SummarizationSetBy = User
+
+	column department
+		dataType: string
+		lineageTag: 8a88a9a0-6cbd-5f16-bfe7-eca3816a786f
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = User
+
+	column driver_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ce6d3094-fd30-569a-a110-26ea8cb59c41
+		summarizeBy: none
+		sourceColumn: driver_no
+
+		annotation SummarizationSetBy = User
+
+	column driver
+		dataType: string
+		lineageTag: dbdba95b-388e-57b5-99f2-dca1a1b26eec
+		summarizeBy: none
+		sourceColumn: driver
+		sortByColumn: driver_no
+
+		annotation SummarizationSetBy = User
+
+	column units_change
+		dataType: double
+		formatString: #,0.0000
+		lineageTag: d6878e40-f211-580f-94a1-6b7d6fe9214a
+		summarizeBy: none
+		sourceColumn: units_change
+
+		annotation SummarizationSetBy = User
+
+	partition Bridge = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [store = text, department = text, driver_no = Int64.Type, driver = text, units_change = number], {
+				        {"CA_1", "FOODS_1", 1, "Range", 1323.0608},
+				        {"CA_1", "FOODS_1", 2, "Frequency", -420.3881},
+				        {"CA_1", "FOODS_1", 3, "Size", -10837.6727},
+				        {"CA_1", "FOODS_2", 1, "Range", 5712.7806},
+				        {"CA_1", "FOODS_2", 2, "Frequency", 14671.3067},
+				        {"CA_1", "FOODS_2", 3, "Size", -8344.0874},
+				        {"CA_1", "FOODS_3", 1, "Range", 25387.2426},
+				        {"CA_1", "FOODS_3", 2, "Frequency", -6137.9279},
+				        {"CA_1", "FOODS_3", 3, "Size", -56504.3147},
+				        {"CA_1", "HOBBIES_1", 1, "Range", 2122.859},
+				        {"CA_1", "HOBBIES_1", 2, "Frequency", 11990.4037},
+				        {"CA_1", "HOBBIES_1", 3, "Size", 2131.7374},
+				        {"CA_1", "HOBBIES_2", 1, "Range", 267.0736},
+				        {"CA_1", "HOBBIES_2", 2, "Frequency", 213.3145},
+				        {"CA_1", "HOBBIES_2", 3, "Size", -635.3881},
+				        {"CA_1", "HOUSEHOLD_1", 1, "Range", 10760.3318},
+				        {"CA_1", "HOUSEHOLD_1", 2, "Frequency", 13679.5149},
+				        {"CA_1", "HOUSEHOLD_1", 3, "Size", 15418.1532},
+				        {"CA_1", "HOUSEHOLD_2", 1, "Range", 1544.325},
+				        {"CA_1", "HOUSEHOLD_2", 2, "Frequency", 787.9309},
+				        {"CA_1", "HOUSEHOLD_2", 3, "Size", 1185.7441},
+				        {"CA_2", "FOODS_1", 1, "Range", 1544.1688},
+				        {"CA_2", "FOODS_1", 2, "Frequency", 22380.2421},
+				        {"CA_2", "FOODS_1", 3, "Size", 18532.5892},
+				        {"CA_2", "FOODS_2", 1, "Range", 89180.6816},
+				        {"CA_2", "FOODS_2", 2, "Frequency", 45893.7724},
+				        {"CA_2", "FOODS_2", 3, "Size", -13029.454},
+				        {"CA_2", "FOODS_3", 1, "Range", 32513.0555},
+				        {"CA_2", "FOODS_3", 2, "Frequency", 108263.0254},
+				        {"CA_2", "FOODS_3", 3, "Size", 95091.9191},
+				        {"CA_2", "HOBBIES_1", 1, "Range", 1496.9186},
+				        {"CA_2", "HOBBIES_1", 2, "Frequency", 27970.8724},
+				        {"CA_2", "HOBBIES_1", 3, "Size", 8839.209},
+				        {"CA_2", "HOBBIES_2", 1, "Range", 356.0074},
+				        {"CA_2", "HOBBIES_2", 2, "Frequency", 2859.3758},
+				        {"CA_2", "HOBBIES_2", 3, "Size", 351.6168},
+				        {"CA_2", "HOUSEHOLD_1", 1, "Range", 11269.8315},
+				        {"CA_2", "HOUSEHOLD_1", 2, "Frequency", 45448.0679},
+				        {"CA_2", "HOUSEHOLD_1", 3, "Size", 27510.1006},
+				        {"CA_2", "HOUSEHOLD_2", 1, "Range", 1599.2049},
+				        {"CA_2", "HOUSEHOLD_2", 2, "Frequency", 16128.8882},
+				        {"CA_2", "HOUSEHOLD_2", 3, "Size", 7219.9069},
+				        {"CA_3", "FOODS_1", 1, "Range", 1563.4068},
+				        {"CA_3", "FOODS_1", 2, "Frequency", 5767.5116},
+				        {"CA_3", "FOODS_1", 3, "Size", 4358.0816},
+				        {"CA_3", "FOODS_2", 1, "Range", 7877.1919},
+				        {"CA_3", "FOODS_2", 2, "Frequency", 16344.5505},
+				        {"CA_3", "FOODS_2", 3, "Size", -7149.7424},
+				        {"CA_3", "FOODS_3", 1, "Range", 32564.1948},
+				        {"CA_3", "FOODS_3", 2, "Frequency", -3539.8907},
+				        {"CA_3", "FOODS_3", 3, "Size", -113056.3041},
+				        {"CA_3", "HOBBIES_1", 1, "Range", 3054.0145},
+				        {"CA_3", "HOBBIES_1", 2, "Frequency", 7673.8688},
+				        {"CA_3", "HOBBIES_1", 3, "Size", 5331.1167},
+				        {"CA_3", "HOBBIES_2", 1, "Range", 328.0284},
+				        {"CA_3", "HOBBIES_2", 2, "Frequency", 1459.1038},
+				        {"CA_3", "HOBBIES_2", 3, "Size", -417.1323},
+				        {"CA_3", "HOUSEHOLD_1", 1, "Range", 28439.9948},
+				        {"CA_3", "HOUSEHOLD_1", 2, "Frequency", 17550.0968},
+				        {"CA_3", "HOUSEHOLD_1", 3, "Size", -12536.0916},
+				        {"CA_3", "HOUSEHOLD_2", 1, "Range", 2064.3832},
+				        {"CA_3", "HOUSEHOLD_2", 2, "Frequency", -1040.0067},
+				        {"CA_3", "HOUSEHOLD_2", 3, "Size", 1135.6235},
+				        {"CA_4", "FOODS_1", 1, "Range", 1515.2404},
+				        {"CA_4", "FOODS_1", 2, "Frequency", 4665.33},
+				        {"CA_4", "FOODS_1", 3, "Size", 4741.4296},
+				        {"CA_4", "FOODS_2", 1, "Range", 5699.4457},
+				        {"CA_4", "FOODS_2", 2, "Frequency", 12544.9762},
+				        {"CA_4", "FOODS_2", 3, "Size", -40.4219},
+				        {"CA_4", "FOODS_3", 1, "Range", 15392.8643},
+				        {"CA_4", "FOODS_3", 2, "Frequency", -2119.4095},
+				        {"CA_4", "FOODS_3", 3, "Size", -29386.4548},
+				        {"CA_4", "HOBBIES_1", 1, "Range", 5047.8632},
+				        {"CA_4", "HOBBIES_1", 2, "Frequency", 10766.2465},
+				        {"CA_4", "HOBBIES_1", 3, "Size", 6657.8903},
+				        {"CA_4", "HOBBIES_2", 1, "Range", 251.071},
+				        {"CA_4", "HOBBIES_2", 2, "Frequency", 594.6284},
+				        {"CA_4", "HOBBIES_2", 3, "Size", 114.3006},
+				        {"CA_4", "HOUSEHOLD_1", 1, "Range", 5160.5115},
+				        {"CA_4", "HOUSEHOLD_1", 2, "Frequency", 9466.0236},
+				        {"CA_4", "HOUSEHOLD_1", 3, "Size", 4000.4649},
+				        {"CA_4", "HOUSEHOLD_2", 1, "Range", 983.2204},
+				        {"CA_4", "HOUSEHOLD_2", 2, "Frequency", -24.0297},
+				        {"CA_4", "HOUSEHOLD_2", 3, "Size", 1135.8093},
+				        {"TX_1", "FOODS_1", 1, "Range", 936.1725},
+				        {"TX_1", "FOODS_1", 2, "Frequency", 3407.2389},
+				        {"TX_1", "FOODS_1", 3, "Size", 4386.5886},
+				        {"TX_1", "FOODS_2", 1, "Range", 4088.3675},
+				        {"TX_1", "FOODS_2", 2, "Frequency", 9895.9703},
+				        {"TX_1", "FOODS_2", 3, "Size", -5446.3378},
+				        {"TX_1", "FOODS_3", 1, "Range", 14744.0616},
+				        {"TX_1", "FOODS_3", 2, "Frequency", -9039.7349},
+				        {"TX_1", "FOODS_3", 3, "Size", -34019.3266},
+				        {"TX_1", "HOBBIES_1", 1, "Range", 1041.8585},
+				        {"TX_1", "HOBBIES_1", 2, "Frequency", 5874.4375},
+				        {"TX_1", "HOBBIES_1", 3, "Size", 4545.704},
+				        {"TX_1", "HOBBIES_2", 1, "Range", 299.7285},
+				        {"TX_1", "HOBBIES_2", 2, "Frequency", 1618.3261},
+				        {"TX_1", "HOBBIES_2", 3, "Size", 257.9454},
+				        {"TX_1", "HOUSEHOLD_1", 1, "Range", 9126.7326},
+				        {"TX_1", "HOUSEHOLD_1", 2, "Frequency", 21309.4588},
+				        {"TX_1", "HOUSEHOLD_1", 3, "Size", 1870.8086},
+				        {"TX_1", "HOUSEHOLD_2", 1, "Range", 1216.7506},
+				        {"TX_1", "HOUSEHOLD_2", 2, "Frequency", 5212.3796},
+				        {"TX_1", "HOUSEHOLD_2", 3, "Size", 3949.8699},
+				        {"TX_2", "FOODS_1", 1, "Range", 1135.6103},
+				        {"TX_2", "FOODS_1", 2, "Frequency", 4435.6233},
+				        {"TX_2", "FOODS_1", 3, "Size", -3799.2336},
+				        {"TX_2", "FOODS_2", 1, "Range", 4344.1419},
+				        {"TX_2", "FOODS_2", 2, "Frequency", 13825.6977},
+				        {"TX_2", "FOODS_2", 3, "Size", -51.8396},
+				        {"TX_2", "FOODS_3", 1, "Range", 20506.1942},
+				        {"TX_2", "FOODS_3", 2, "Frequency", 17087.2757},
+				        {"TX_2", "FOODS_3", 3, "Size", -48495.4699},
+				        {"TX_2", "HOBBIES_1", 1, "Range", 1401.3004},
+				        {"TX_2", "HOBBIES_1", 2, "Frequency", 11066.0239},
+				        {"TX_2", "HOBBIES_1", 3, "Size", 3261.6757},
+				        {"TX_2", "HOBBIES_2", 1, "Range", 401.9985},
+				        {"TX_2", "HOBBIES_2", 2, "Frequency", 1510.874},
+				        {"TX_2", "HOBBIES_2", 3, "Size", -28.8725},
+				        {"TX_2", "HOUSEHOLD_1", 1, "Range", 10615.0955},
+				        {"TX_2", "HOUSEHOLD_1", 2, "Frequency", 19135.9455},
+				        {"TX_2", "HOUSEHOLD_1", 3, "Size", 15690.959},
+				        {"TX_2", "HOUSEHOLD_2", 1, "Range", 1423.099},
+				        {"TX_2", "HOUSEHOLD_2", 2, "Frequency", 5677.3141},
+				        {"TX_2", "HOUSEHOLD_2", 3, "Size", 690.5869},
+				        {"TX_3", "FOODS_1", 1, "Range", 1147.046},
+				        {"TX_3", "FOODS_1", 2, "Frequency", 5133.2755},
+				        {"TX_3", "FOODS_1", 3, "Size", 5684.6784},
+				        {"TX_3", "FOODS_2", 1, "Range", 11153.2291},
+				        {"TX_3", "FOODS_2", 2, "Frequency", 21599.4823},
+				        {"TX_3", "FOODS_2", 3, "Size", -4835.7114},
+				        {"TX_3", "FOODS_3", 1, "Range", 19295.5329},
+				        {"TX_3", "FOODS_3", 2, "Frequency", 16174.06},
+				        {"TX_3", "FOODS_3", 3, "Size", -29219.5929},
+				        {"TX_3", "HOBBIES_1", 1, "Range", 1875.7723},
+				        {"TX_3", "HOBBIES_1", 2, "Frequency", 5220.1522},
+				        {"TX_3", "HOBBIES_1", 3, "Size", 8973.0755},
+				        {"TX_3", "HOBBIES_2", 1, "Range", 278.7594},
+				        {"TX_3", "HOBBIES_2", 2, "Frequency", -312.7225},
+				        {"TX_3", "HOBBIES_2", 3, "Size", -366.0369},
+				        {"TX_3", "HOUSEHOLD_1", 1, "Range", 11284.9128},
+				        {"TX_3", "HOUSEHOLD_1", 2, "Frequency", 16581.5483},
+				        {"TX_3", "HOUSEHOLD_1", 3, "Size", 608.5389},
+				        {"TX_3", "HOUSEHOLD_2", 1, "Range", 1460.7873},
+				        {"TX_3", "HOUSEHOLD_2", 2, "Frequency", 1377.0016},
+				        {"TX_3", "HOUSEHOLD_2", 3, "Size", -146.7889},
+				        {"WI_1", "FOODS_1", 1, "Range", 1153.0073},
+				        {"WI_1", "FOODS_1", 2, "Frequency", 8785.1786},
+				        {"WI_1", "FOODS_1", 3, "Size", 2584.8142},
+				        {"WI_1", "FOODS_2", 1, "Range", 6450.1198},
+				        {"WI_1", "FOODS_2", 2, "Frequency", 30246.4293},
+				        {"WI_1", "FOODS_2", 3, "Size", 5643.4509},
+				        {"WI_1", "FOODS_3", 1, "Range", 15473.0623},
+				        {"WI_1", "FOODS_3", 2, "Frequency", 11192.386},
+				        {"WI_1", "FOODS_3", 3, "Size", -17955.4483},
+				        {"WI_1", "HOBBIES_1", 1, "Range", 1704.2646},
+				        {"WI_1", "HOBBIES_1", 2, "Frequency", 7684.4182},
+				        {"WI_1", "HOBBIES_1", 3, "Size", 3812.3171},
+				        {"WI_1", "HOBBIES_2", 1, "Range", 377.9962},
+				        {"WI_1", "HOBBIES_2", 2, "Frequency", -783.6834},
+				        {"WI_1", "HOBBIES_2", 3, "Size", -745.3128},
+				        {"WI_1", "HOUSEHOLD_1", 1, "Range", 8956.1931},
+				        {"WI_1", "HOUSEHOLD_1", 2, "Frequency", 11501.3478},
+				        {"WI_1", "HOUSEHOLD_1", 3, "Size", 9918.4591},
+				        {"WI_1", "HOUSEHOLD_2", 1, "Range", 1015.0434},
+				        {"WI_1", "HOUSEHOLD_2", 2, "Frequency", 1005.2737},
+				        {"WI_1", "HOUSEHOLD_2", 3, "Size", 186.6829},
+				        {"WI_2", "FOODS_1", 1, "Range", 1306.4149},
+				        {"WI_2", "FOODS_1", 2, "Frequency", 15206.7311},
+				        {"WI_2", "FOODS_1", 3, "Size", -2112.146},
+				        {"WI_2", "FOODS_2", 1, "Range", 11544.8135},
+				        {"WI_2", "FOODS_2", 2, "Frequency", 53850.2115},
+				        {"WI_2", "FOODS_2", 3, "Size", 15085.975},
+				        {"WI_2", "FOODS_3", 1, "Range", 21033.1612},
+				        {"WI_2", "FOODS_3", 2, "Frequency", 18586.3669},
+				        {"WI_2", "FOODS_3", 3, "Size", -3764.528},
+				        {"WI_2", "HOBBIES_1", 1, "Range", 997.2055},
+				        {"WI_2", "HOBBIES_1", 2, "Frequency", 8740.9058},
+				        {"WI_2", "HOBBIES_1", 3, "Size", 5403.8887},
+				        {"WI_2", "HOBBIES_2", 1, "Range", 154.8642},
+				        {"WI_2", "HOBBIES_2", 2, "Frequency", 317.1924},
+				        {"WI_2", "HOBBIES_2", 3, "Size", 327.9434},
+				        {"WI_2", "HOUSEHOLD_1", 1, "Range", 12432.4323},
+				        {"WI_2", "HOUSEHOLD_1", 2, "Frequency", 29237.2151},
+				        {"WI_2", "HOUSEHOLD_1", 3, "Size", 24607.3526},
+				        {"WI_2", "HOUSEHOLD_2", 1, "Range", 868.781},
+				        {"WI_2", "HOUSEHOLD_2", 2, "Frequency", 658.3191},
+				        {"WI_2", "HOUSEHOLD_2", 3, "Size", 158.8999},
+				        {"WI_3", "FOODS_1", 1, "Range", 931.0304},
+				        {"WI_3", "FOODS_1", 2, "Frequency", 12694.8612},
+				        {"WI_3", "FOODS_1", 3, "Size", 16429.1085},
+				        {"WI_3", "FOODS_2", 1, "Range", 4641.5784},
+				        {"WI_3", "FOODS_2", 2, "Frequency", 25835.4524},
+				        {"WI_3", "FOODS_2", 3, "Size", 16962.9692},
+				        {"WI_3", "FOODS_3", 1, "Range", 22662.8958},
+				        {"WI_3", "FOODS_3", 2, "Frequency", 34516.8306},
+				        {"WI_3", "FOODS_3", 3, "Size", 42956.2735},
+				        {"WI_3", "HOBBIES_1", 1, "Range", 1242.6042},
+				        {"WI_3", "HOBBIES_1", 2, "Frequency", 9994.3687},
+				        {"WI_3", "HOBBIES_1", 3, "Size", 1140.0271},
+				        {"WI_3", "HOBBIES_2", 1, "Range", 304.6953},
+				        {"WI_3", "HOBBIES_2", 2, "Frequency", 2033.0306},
+				        {"WI_3", "HOBBIES_2", 3, "Size", -129.7259},
+				        {"WI_3", "HOUSEHOLD_1", 1, "Range", 8776.6231},
+				        {"WI_3", "HOUSEHOLD_1", 2, "Frequency", 20605.164},
+				        {"WI_3", "HOUSEHOLD_1", 3, "Size", 16838.2129},
+				        {"WI_3", "HOUSEHOLD_2", 1, "Range", 1281.1746},
+				        {"WI_3", "HOUSEHOLD_2", 2, "Frequency", 4178.3294},
+				        {"WI_3", "HOUSEHOLD_2", 3, "Size", 3551.496}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

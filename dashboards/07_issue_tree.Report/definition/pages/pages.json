@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "issue_tree",
+    "root_cause",
+    "drill_down",
+    "guide"
+  ],
+  "activePageName": "issue_tree"
+}

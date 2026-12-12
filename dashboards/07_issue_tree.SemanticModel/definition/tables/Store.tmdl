@@ -1,0 +1,78 @@
+/// One row per store. The three groups were formed after looking at the change by store: one store, one state, and the rest
+table Store
+	lineageTag: 65d3be7e-d759-51df-a1ab-aa151f15e2da
+
+	column store
+		dataType: string
+		lineageTag: cca130e9-719c-5591-b29f-5e8c927ca0d4
+		summarizeBy: none
+		sourceColumn: store
+
+		annotation SummarizationSetBy = User
+
+	column state
+		dataType: string
+		lineageTag: b3ef029f-5c9a-5b49-a306-e15fa93f7497
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = User
+
+	column group_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b4c906e-2b50-5bba-aff1-5871c9d046ba
+		summarizeBy: none
+		sourceColumn: group_no
+
+		annotation SummarizationSetBy = User
+
+	column store_group
+		dataType: string
+		lineageTag: cdd0afa1-6800-51d0-9d61-39b63fa8ac63
+		summarizeBy: none
+		sourceColumn: store_group
+		sortByColumn: group_no
+
+		annotation SummarizationSetBy = User
+
+	column store_row
+		dataType: string
+		lineageTag: 59de4ffa-54d5-5402-849b-3e6fcfb24393
+		summarizeBy: none
+		sourceColumn: store_row
+		sortByColumn: store_row_no
+
+		annotation SummarizationSetBy = User
+
+	column store_row_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: df3ddc1f-fbff-50fe-82e8-967cf56dd3df
+		summarizeBy: none
+		sourceColumn: store_row_no
+
+		annotation SummarizationSetBy = User
+
+	partition Store = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [store = text, state = text, group_no = Int64.Type, store_group = text, store_row = text, store_row_no = Int64.Type], {
+				        {"CA_1", "CA", 3, "Other six stores", "Other six stores", 5},
+				        {"CA_2", "CA", 1, "CA_2", "CA_2", 1},
+				        {"CA_3", "CA", 3, "Other six stores", "Other six stores", 5},
+				        {"CA_4", "CA", 3, "Other six stores", "Other six stores", 5},
+				        {"TX_1", "TX", 3, "Other six stores", "Other six stores", 5},
+				        {"TX_2", "TX", 3, "Other six stores", "Other six stores", 5},
+				        {"TX_3", "TX", 3, "Other six stores", "Other six stores", 5},
+				        {"WI_1", "WI", 2, "WI stores", "WI_1", 4},
+				        {"WI_2", "WI", 2, "WI stores", "WI_2", 3},
+				        {"WI_3", "WI", 2, "WI stores", "WI_3", 2}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,20 @@
+relationship 623031f0-ffba-5b9e-8135-61c0da83af1d
+	fromColumn: Sales.store
+	toColumn: Store.store
+
+relationship 39203e35-be1e-5bd2-98ab-587407bc5af7
+	fromColumn: Bridge.store
+	toColumn: Store.store
+
+relationship 6d6f0508-c97d-51c5-ab3d-ce4535b4351e
+	fromColumn: Weekly.store
+	toColumn: Store.store
+
+relationship 3b20c0df-cd54-558b-b98e-91097c0829b2
+	fromColumn: Sales.department
+	toColumn: Department.department
+
+relationship aeb34f39-7d93-5a27-8590-6fc6f712bcd2
+	fromColumn: Bridge.department
+	toColumn: Department.department
+

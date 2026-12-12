@@ -1,0 +1,11 @@
+measure,rank,plan,value
+"Forecast error, test month (WRMSSE)",1,Benchmark or rule,0.7470
+"Range score, test month (WSPL)",2,Benchmark or rule,0.2153
+Demand filled at the 97.5% setting,3,Benchmark or rule,93.3%
+Shelf-days in stock at the 97.5% setting,4,Benchmark or rule,96.5%
+Unsold stock a day at the 97.5% setting,5,Benchmark or rule,"$321,794"
+"Forecast error, test month (WRMSSE)",1,With the model,0.5414
+"Range score, test month (WSPL)",2,With the model,0.1459
+Demand filled at the 97.5% setting,3,With the model,97.6%
+Shelf-days in stock at the 97.5% setting,4,With the model,98.9%
+Unsold stock a day at the 97.5% setting,5,With the model,"$449,550"

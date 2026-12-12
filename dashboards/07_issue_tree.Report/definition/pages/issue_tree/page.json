@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "issue_tree",
+  "displayName": "Issue tree",
+  "displayOption": "FitToPage",
+  "height": 978,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EEF2F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EEF2F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "pick_state",
+      "target": "root_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "root_how",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "drv_0_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "drv_1_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "drv_2_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "grp_0_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "grp_1_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "grp_2_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "bridge_value_0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "bridge_value_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "bridge_value_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_state",
+      "target": "bridge_value_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "root_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "root_how",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "drv_0_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "drv_1_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "drv_2_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "grp_0_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "grp_1_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "grp_2_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "bridge_value_0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "bridge_value_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "bridge_value_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_category",
+      "target": "bridge_value_3",
+      "type": "NoFilter"
+    }
+  ]
+}

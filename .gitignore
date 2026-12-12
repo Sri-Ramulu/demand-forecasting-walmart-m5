@@ -1,0 +1,9 @@
+data/raw/
+data/lake/
+_to_delete/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+~$*
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

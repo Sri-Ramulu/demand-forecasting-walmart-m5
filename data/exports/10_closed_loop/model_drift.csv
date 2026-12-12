@@ -1,0 +1,10 @@
+cycle,series,wrmsse
+A,Model alone,0.6773
+B,Model alone,0.5277
+C,Model alone,0.6044
+A,Model with feedback,0.6773
+B,Model with feedback,0.531
+C,Model with feedback,0.5414
+A,Exp. smoothing (benchmark),0.725
+B,Exp. smoothing (benchmark),0.7118
+C,Exp. smoothing (benchmark),0.747

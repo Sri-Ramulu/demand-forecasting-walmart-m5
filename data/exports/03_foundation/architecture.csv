@@ -1,0 +1,10 @@
+layer,tool,location,role
+1 · Raw: Stage,"CSV files, read in place",data/raw/ → stage.*,"Copy the source as-is, 1:1, no business logic"
+2 · Clean: Core,Parquet (zstd),data/lake/core/ → core.*,"Clean, deduplicate, cast data types, conform keys"
+3 · Business: Mart,"Parquet, star schema",data/lake/mart/ → mart.*,"The dimensional model plus KPIs, ready for dashboards"
+Catalog,DuckDB schema,data/lake/m5.duckdb → catalog.*,"Evidence, descriptions and tags from every step"
+Engine,DuckDB,Inside the notebook,SQL over Parquet; no server to run
+Exports,CSV,data/exports/,"Small tables for Excel, Power BI and Tableau"
+Lake files,Google Cloud Storage,Bucket: stage/ · core/ · mart/,"Keeps the lake's files as the notebook wrote them, held to their fingerprints"
+Lake tables,"Databricks, Unity Catalog",Catalog walmart_m5,"Keeps core, mart, catalog and forecast as tables, and counts them back"
+Source,MongoDB Atlas on Google Cloud,Database m5,"System of record: the five M5 files as documents, a control document per file"

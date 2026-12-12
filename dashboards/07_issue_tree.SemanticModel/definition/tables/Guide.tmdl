@@ -1,0 +1,58 @@
+/// Definitions shown on the Guide page
+table Guide
+	lineageTag: 74f3c3e1-9208-5898-bdad-41f4b3a80ad0
+
+	column n
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b9f40d63-b1ab-5483-a8f4-c26d48e1a4c2
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column term
+		dataType: string
+		lineageTag: 3d3bfecc-1e77-5bc3-9adf-d7894a237e86
+		summarizeBy: none
+		sourceColumn: term
+		sortByColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column meaning
+		dataType: string
+		lineageTag: 9fd636b5-95a2-5183-ad6c-ba0b0e258287
+		summarizeBy: none
+		sourceColumn: meaning
+
+		annotation SummarizationSetBy = User
+
+	column how_it_is_calculated
+		dataType: string
+		lineageTag: aa4df04d-dbcf-5e22-b8f7-9d52d21354ee
+		summarizeBy: none
+		sourceColumn: how_it_is_calculated
+
+		annotation SummarizationSetBy = User
+
+	partition Guide = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [n = Int64.Type, term = text, meaning = text, how_it_is_calculated = text], {
+				        {1, "Units sold (North Star)", "Units sold in the 10 stores, all items.", "Sum of daily units."},
+				        {2, "The two windows", "Current = 25 May 2015 to 22 May 2016, the last 52 weeks of the data. Previous = the 52 weeks before.", "The same windows as Dashboard 1 · Scorecard."},
+				        {3, "Range", "Item-store days on shelf: the days an item is on sale in a store.", "Counted from the day of its first sale in that store."},
+				        {4, "Frequency", "Share of days with a sale.", "Days with at least one unit sold ÷ days on shelf."},
+				        {5, "Size", "Units per selling day.", "Units sold ÷ days with a sale."},
+				        {6, "Range, frequency and size effects", "The units gained because one of the three factors moved. Units = range × frequency × size.", "Midpoint method: each effect moves one factor and holds the others at the average of the two windows, so the three add up to the change exactly."},
+				        {7, "Where the effects are computed", "For every store and department, then added up.", "70 store-department cells × 3 drivers = 210 rows in the Bridge table."},
+				        {8, "Store groups", "CA_2 · WI stores (WI_1, WI_2, WI_3) · Other six stores (CA_1, CA_3, CA_4, TX_1, TX_2, TX_3).", "Formed after looking at the change by store: one store, one state and the rest."},
+				        {9, "Series launched", "An item sold in a store for the first time.", "Counted in the week of its first sale."}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

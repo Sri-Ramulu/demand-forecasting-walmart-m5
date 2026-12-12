@@ -1,0 +1,5 @@
+cycle,role,trained_up_to,first_day,last_day,feedback_correction,wrmsse_model_alone,wrmsse_with_feedback,wrmsse_es_bu,wrmsse_seasonal_naive,wspl_model,wspl_es,coverage_95,forecast_units,actual_units
+A,Track record,d_1857,2016-02-29,2016-03-27,1.0000,0.6773,0.6773,0.7250,0.8889,,0.2106,,1127046.7500,1176067.0000
+B,Track record,d_1885,2016-03-28,2016-04-24,1.0435,0.5277,0.5310,0.7118,0.9228,0.1499,0.2228,95.4714,1210883.6250,1183626.0000
+C,Test month (never used for tuning),d_1913,2016-04-25,2016-05-22,1.0316,0.6044,0.5414,0.7470,0.8697,0.1459,0.2153,94.9755,1207988.7500,1231764.0000
+D,Live forecast (no sales yet),d_1941,2016-05-23,2016-06-19,1.0385,,,,,,,,1285241.0000,

@@ -1,0 +1,7 @@
+requirement,why,priority,in_source
+"Calendar: weekday, events, SNAP days","The next 28 days, up to 30 June 2020",Must,✅ calendar
+Daily unit sales per item and store,Forecast error and reliable ranges: the target and its history,Must,✅ sales
+Item and store hierarchy,"Every product and store in California, Texas and Wisconsin",Must,✅ codes in sales
+Promotions,Explain sales spikes that inflate forecast error,Should,❌ not recorded
+Stock on hand,Out-of-stock days: tell zero demand from an empty shelf,Must,❌ not recorded
+Weekly selling price,The dollar value of the error and of stock-outs,Must,✅ prices
