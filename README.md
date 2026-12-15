@@ -15,12 +15,15 @@ Project ① of three connected supply chain projects: ① Walmart M5 (forecast a
 
 ## The result
 
-| Test month, same stock as today's rule | Spreadsheet rule | With the forecast |
+| Test month | Spreadsheet rule | With the forecast |
 |---|---|---|
 | Forecast error (WRMSSE, lower is better) | 0.7470 | **0.5414** (−27.5%) |
 | Demand filled at the 97.5% shelf setting | 93.3% | **97.6%** |
-| Item-store days in stock | 96.5% | **98.9%** |
-| Sales kept a year at the same stock | — | **+$819,861** |
+| Item-store days in stock, same setting | 96.5% | **98.9%** |
+| Unsold stock a day, same setting | $322K | $450K (the trade-off) |
+| Sales kept a year at the same stock as the spreadsheet rule | — | **+$819,861** |
+
+The 97.5% setting fills more demand by holding more stock. At the same stock as the spreadsheet rule, the forecast still fills 1.8 to 2.0 more points of demand.
 
 Scored on the M5 test month and replayed day by day on real sales. A replay, not a live store trial.
 
